@@ -1,0 +1,8 @@
+-   repo: git@github.com:pre-commit/pre-commit-hooks
+    sha: v0.9.5
+    hooks:
+    - id: debug-statements
+    - id: trailing-whitespace
+    - id: check-merge-conflict
+    - id: flake8
+      args: ['--exclude=docs/*,*migrations*', '--ignore=E501']
