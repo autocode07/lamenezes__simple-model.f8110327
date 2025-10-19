@@ -12,11 +12,9 @@ class BaseModel(Iterable[Tuple[str, Any]]):
         for field_name, field_value in kwargs.items():
             setattr(self, field_name, field_value)
 
-    def __eq__(self, other: Any) -> bool:
-        try:
-            return dict(self) == dict(other)
-        except (TypeError, ValueError):
-            return False
+    def __eq__(self, other: Any) ->bool:
+        """TODO: Implement this function"""
+        pass
 
     def __iter__(self) -> Iterator[Tuple[str, Any]]:
         self.clean()
@@ -41,11 +39,6 @@ class BaseModel(Iterable[Tuple[str, Any]]):
 
         return [cls(**item) for item in source]
 
-    def _get_fields(self) -> Iterator[ModelField]:
-        for field_name in self.get_fields():
-            field_value = getattr(self, field_name)
-            yield self._field_class(self, field_name, field_value)
-
     def get_fields(self):
         raise NotImplementedError()
 
@@ -67,6 +60,8 @@ class BaseModel(Iterable[Tuple[str, Any]]):
                 if raise_exception:
                     raise
                 return False
+
+        return None if raise_exception else True
 
         return None if raise_exception else True
 
