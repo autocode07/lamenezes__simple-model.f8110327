@@ -13,10 +13,18 @@ class BaseModel(Iterable[Tuple[str, Any]]):
             setattr(self, field_name, field_value)
 
     def __eq__(self, other: Any) -> bool:
-        try:
-            return dict(self) == dict(other)
-        except (TypeError, ValueError):
+        """TODO: Implement this function"""
+        if not isinstance(other, BaseModel):
             return False
+    
+        # Convert both instances to dictionaries using the same logic as __iter__
+        self.clean()
+        other.clean()
+    
+        self_dict = {field.name: field.to_python() for field in self._get_fields()}
+        other_dict = {field.name: field.to_python() for field in other._get_fields()}
+    
+        return self_dict == other_dict
 
     def __iter__(self) -> Iterator[Tuple[str, Any]]:
         self.clean()
