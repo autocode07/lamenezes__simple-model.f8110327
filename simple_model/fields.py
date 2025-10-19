@@ -46,17 +46,12 @@ class ModelField:
     @value.setter
     def value(self, value):
         self._value = value
-        self._set_model_value(value)
-
     def clean(self):
         if self._clean:
             self.value = self._clean(self.value)
 
-        try:
-            self.value.clean()
-        except AttributeError:
-            pass
-
+        self.validate()
+        return self.value
         self.validate()
         return self.value
 
