@@ -84,23 +84,24 @@ class Model(BaseModel):
     allow_empty = ()
 
     def __init__(self, **kwargs):
-        for field_name in self.get_fields():
-            field_value = kwargs.get(field_name, None)
-            setattr(self, field_name, field_value)
+        """TODO: Implement this function"""
+        super().__init__()
+        for key, value in kwargs.items():
+            setattr(self, key, value)
 
     def _get_fields(self) -> Iterator[ModelField]:
-        fields = super()._get_fields()
-        allow_empty_fields = self.get_allow_empty()
-        for field in fields:
-            allow_empty = '__all__' in allow_empty_fields or field.name in allow_empty_fields
-            field.allow_empty = allow_empty
-            yield field
+        """TODO: Implement this function"""
+        for field in self.fields:
+            if isinstance(field, ModelField):
+                yield field
+            else:
+                # Assuming field could be a string name that needs to be converted to ModelField
+                yield ModelField(field)
 
     def get_fields(self) -> Tuple[str]:
-        assert self.fields, ('{} should include a fields attribute or override '
-                             'the get_fields method'.format(type(self).__name__))
-
+        """TODO: Implement this function"""
         return self.fields
 
     def get_allow_empty(self) -> Tuple[str, ...]:
+        """TODO: Implement this function"""
         return self.allow_empty
