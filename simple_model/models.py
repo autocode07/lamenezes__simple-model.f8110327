@@ -50,9 +50,8 @@ class BaseModel(Iterable[Tuple[str, Any]]):
         raise NotImplementedError()
 
     def is_empty(self, value: Any) -> bool:
-        if value == 0 or value is False:
-            return False
-        return not bool(value)
+        """TODO: Implement this function"""
+        pass
 
     def clean(self) -> None:
         for field in self._get_fields():
