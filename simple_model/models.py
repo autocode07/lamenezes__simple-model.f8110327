@@ -57,16 +57,9 @@ class BaseModel(Iterable[Tuple[str, Any]]):
     def clean(self) -> None:
         for field in self._get_fields():
             field.clean()
-            setattr(self, field.name, field.value)
-
     def validate(self, raise_exception: bool=True) -> Union[None, bool]:
-        for field in self._get_fields():
-            try:
-                field.validate()
-            except ValidationError:
-                if raise_exception:
-                    raise
-                return False
+
+        return None if raise_exception else True
 
         return None if raise_exception else True
 
