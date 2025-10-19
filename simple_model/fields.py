@@ -21,10 +21,8 @@ class ModelField:
             self._clean = None
 
     def __repr__(self):
-        return '{class_name}({field.name}={field.value!r})'.format(
-            class_name=type(self).__name__,
-            field=self,
-        )
+        """TODO: Implement this function"""
+        pass
 
     def __str__(self):
         return str(self.value)

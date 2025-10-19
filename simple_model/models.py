@@ -5,18 +5,16 @@ from .exceptions import ValidationError
 from .fields import ModelField
 
 
-class BaseModel(Iterable[Tuple[str, Any]]):
+class BaseModel():
     _field_class = ModelField
 
     def __init__(self, **kwargs):
         for field_name, field_value in kwargs.items():
             setattr(self, field_name, field_value)
 
-    def __eq__(self, other: Any) -> bool:
-        try:
-            return dict(self) == dict(other)
-        except (TypeError, ValueError):
-            return False
+    def __eq__(self, other: Any) ->bool:
+        """TODO: Implement this function"""
+        pass
 
     def __iter__(self) -> Iterator[Tuple[str, Any]]:
         self.clean()
@@ -72,11 +70,10 @@ class BaseModel(Iterable[Tuple[str, Any]]):
 
 
 class DynamicModel(BaseModel):
-    def get_fields(self) -> Tuple[str, ...]:
-        return tuple(
-            name for name, value in inspect.getmembers(self)
-            if not(name.startswith('_') or inspect.ismethod(value))
-        )
+
+    def get_fields(self) ->Tuple[str, ...]:
+        """TODO: Implement this function"""
+        pass
 
 
 class Model(BaseModel):
@@ -99,8 +96,6 @@ class Model(BaseModel):
     def get_fields(self) -> Tuple[str]:
         assert self.fields, ('{} should include a fields attribute or override '
                              'the get_fields method'.format(type(self).__name__))
-
-        return self.fields
-
-    def get_allow_empty(self) -> Tuple[str, ...]:
-        return self.allow_empty
+    def get_fields(self) ->Tuple[str]:
+        """TODO: Implement this function"""
+        pass
