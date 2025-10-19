@@ -21,10 +21,8 @@ class ModelField:
             self._clean = None
 
     def __repr__(self):
-        return '{class_name}({field.name}={field.value!r})'.format(
-            class_name=type(self).__name__,
-            field=self,
-        )
+        """TODO: Implement this function"""
+        pass
 
     def __str__(self):
         return str(self.value)
@@ -42,11 +40,6 @@ class ModelField:
     @property
     def value(self):
         return self._value
-
-    @value.setter
-    def value(self, value):
-        self._value = value
-        self._set_model_value(value)
 
     def clean(self):
         if self._clean:
@@ -88,5 +81,7 @@ class ModelField:
 
         try:
             return dict(self.value)
+        except (TypeError, ValueError):
+            return self.value
         except (TypeError, ValueError):
             return self.value
