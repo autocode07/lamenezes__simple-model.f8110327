@@ -96,10 +96,8 @@ class Model(BaseModel):
             field.allow_empty = allow_empty
             yield field
 
-    def get_fields(self) -> Tuple[str]:
-        assert self.fields, ('{} should include a fields attribute or override '
-                             'the get_fields method'.format(type(self).__name__))
-
+    def get_fields(self) ->Tuple[str]:
+        """TODO: Implement this function"""
         return self.fields
 
     def get_allow_empty(self) -> Tuple[str, ...]:
