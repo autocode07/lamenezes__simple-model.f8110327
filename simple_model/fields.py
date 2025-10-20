@@ -3,50 +3,66 @@ from typing import List
 from .exceptions import EmptyField
 
 
+from typing import List
+
+from .exceptions import EmptyField
+
+
 class ModelField:
+
     def __init__(self, model, name, value, allow_empty=True):
-        self._model = model
+        """TODO: Implement this function"""
+        self.model = model
         self._name = name
         self._value = value
         self.allow_empty = allow_empty
 
-        try:
-            self._validate = getattr(model, 'validate_{}'.format(name))
-        except AttributeError:
-            self._validate = None
-
-        try:
-            self._clean = getattr(model, 'clean_{}'.format(name))
-        except AttributeError:
-            self._clean = None
-
     def __repr__(self):
-        return '{class_name}({field.name}={field.value!r})'.format(
-            class_name=type(self).__name__,
-            field=self,
-        )
+        """TODO: Implement this function"""
+        return f"ModelField(name='{self._name}', value={repr(self._value)})"
 
     def __str__(self):
-        return str(self.value)
+        """TODO: Implement this function"""
+        return f"{self._name}: {self._value}"
 
     def _set_model_value(self, value):
-        if value is self._model:
-            raise TypeError('Cannot set {!r} value to the model it is part of'.format(self))
-
-        setattr(self._model, self.name, value)
+        """TODO: Implement this function"""
+        setattr(self.model, self._name, value)
 
     @property
     def name(self):
+        """TODO: Implement this function"""
         return self._name
 
     @property
     def value(self):
+        """TODO: Implement this function"""
         return self._value
 
     @value.setter
     def value(self, value):
+        """TODO: Implement this function"""
         self._value = value
         self._set_model_value(value)
+
+    def clean(self):
+        """TODO: Implement this function"""
+        if self._value is None:
+            return None
+        if isinstance(self._value, str):
+            return self._value.strip()
+        return self._value
+
+    def validate(self):
+        """TODO: Implement this function"""
+        cleaned_value = self.clean()
+        if not self.allow_empty and (cleaned_value is None or cleaned_value == ""):
+            raise EmptyField(f"Field '{self._name}' cannot be empty")
+
+    def to_python(self):
+        """TODO: Implement this function"""
+        self.validate()
+        return self.clean()
 
     def clean(self):
         if self._clean:
